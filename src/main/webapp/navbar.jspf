@@ -1,0 +1,64 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<%-- Declaración del Bean de sesión según la teoría de la clase --%>
+<jsp:useBean id="usuarioLogueado"
+             type="com.example.gestiongastos.beans.Usuarios"
+             scope="session"
+             class="com.example.gestiongastos.beans.Usuarios" />
+
+<nav style="
+    background-color: #5a2d82;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    font-family: Arial, sans-serif;
+    position: sticky; top: 0; left: 0; right: 0; z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+">
+    <div style="display: flex; align-items: center; gap: 25px;">
+
+        <h1> Gestión de Gastos - <%= usuarioLogueado.getNombre() %>" style="
+            color: white; text-decoration: none; font-weight: bold; font-size: 18px; letter-spacing: 0.5px;
+        ">To-do &gt;:</h1>
+
+        <%-- El enlace solo debe ser accesible si el usuario ha iniciado sesión --%>
+        <% if (usuarioLogueado.getNombre() != null) { %>
+        <a href="${pageContext.request.contextPath}/usuarios" style="
+                color: rgba(255, 255, 255, 0.85); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;
+            " onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.85)'">
+            Usuarios
+        </a>
+        <% } %>
+
+        <% if (usuarioLogueado.getNombre() != null) { %>
+        <a href="${pageContext.request.contextPath}/transacciones" style="
+                color: rgba(255, 255, 255, 0.85); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s;
+            " onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255, 255, 255, 0.85)'">
+            Transacciones
+        </a>
+        <% } %>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <% if (usuarioLogueado.getNombre() != null) { %>
+        <span style="font-size: 14px; font-weight: 500;">
+                Bienvenido, <%= usuarioLogueado.getNombre() %>
+            </span>
+
+        <a href="${pageContext.request.contextPath}/login?action=logout" style="
+                color: white; text-decoration: none; font-size: 14px;
+                background-color: rgba(255, 255, 255, 0.18); padding: 6px 12px; border-radius: 4px; font-weight: bold;
+                transition: background 0.2s ease;
+            " onmouseover="this.style.backgroundColor='rgba(255,255,255,0.3)'"
+           onmouseout="this.style.backgroundColor='rgba(255,255,255,0.18)'">
+            Cerrar sesión
+        </a>
+        <% } else { %>
+        <a href="${pageContext.request.contextPath}/login" style="
+                color: white; text-decoration: none; font-size: 14px; border: 1px solid white; padding: 5px 10px; border-radius: 4px;
+            ">Iniciar sesión</a>
+        <% } %>
+    </div>
+</nav>
